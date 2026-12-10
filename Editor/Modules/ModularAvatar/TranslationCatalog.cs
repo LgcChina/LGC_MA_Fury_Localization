@@ -1,4 +1,4 @@
-// LGC_VRCMAFury_中文拓展 v2.3.7 — Modular Avatar adapter
+// LGC_VRCMAFury_中文拓展 v2.3.9 — Modular Avatar adapter
 // Stable translation resources. Missing entries keep the original text.
 using System;
 using System.Collections.Generic;

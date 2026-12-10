@@ -1,4 +1,4 @@
-// LGC_VRCMAFury_中文拓展 v2.3.7 — Modular Avatar adapter
+// LGC_VRCMAFury_中文拓展 v2.3.9 — Modular Avatar adapter
 // Independent editor localization, minimum MA 1.10.0. Missing version-specific interfaces are skipped.
 using System;
 using System.Collections.Generic;
@@ -14,6 +14,7 @@ namespace LgcChina.MaFuryLocalization.ModularAvatar
         internal const string Version = LocalizationTool.Version;
         internal const string PackageName = LocalizationTool.PackageName;
         private const string EnabledKey = PackageName + ".ma.enabled";
+        private const string TitleEnabledKey = PackageName + ".ma.titles.enabled";
         private static object localizer;
         private static FieldInfo loaderField;
         private static MethodInfo loadMethod;
@@ -25,6 +26,7 @@ namespace LgcChina.MaFuryLocalization.ModularAvatar
         internal static string MaVersion { get; private set; } = "尚未读取";
         internal static string Status { get; private set; } = "等待初始化";
         internal static string Details => string.Join("\n", notes);
+        internal static bool TitleTranslationEnabled => SessionState.GetBool(TitleEnabledKey, true);
         internal static string Language
         {
             get
@@ -212,6 +214,11 @@ namespace LgcChina.MaFuryLocalization.ModularAvatar
         {
             SessionState.SetBool(EnabledKey, !IsApplied);
             Initialize();
+        }
+        internal static void ToggleTitleTranslations()
+        {
+            SessionState.SetBool(TitleEnabledKey, !TitleTranslationEnabled);
+            UnityEditorInternal.InternalEditorUtility.RepaintAllViews();
         }
     }
 

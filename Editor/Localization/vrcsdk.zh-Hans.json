@@ -1,6 +1,102 @@
 {
-  "_description": "LGC_VRCMAFury_中文拓展 2.3.7；补充世界 SDK 上传页与常用组件。worldEntries 用于世界组件上下文专用显示；panelEntries / panelTemplates 用于上传显示，panelFragments 仅处理模板明确标记的 SDK 说明片段。",
+  "_description": "LGC_VRCMAFury_中文拓展 2.3.9；安全补译约束公共检查器固定文字，并补充 VRCRaycast、内容管理页与常用组件。worldEntries 用于世界组件上下文专用显示；panelEntries / panelTemplates 用于上传显示，panelFragments 仅处理模板明确标记的 SDK 说明片段。",
   "entries": [
+    {
+      "key": "Raycast Direction",
+      "value": "射线方向"
+    },
+    {
+      "key": "Distance",
+      "value": "最大距离"
+    },
+    {
+      "key": "Apply Transform Scale",
+      "value": "应用变换缩放"
+    },
+    {
+      "key": "Collision Mode",
+      "value": "碰撞模式"
+    },
+    {
+      "key": "Custom Collision Layers",
+      "value": "自定义碰撞层"
+    },
+    {
+      "key": "Result Transform",
+      "value": "结果变换"
+    },
+    {
+      "key": "Apply Rotation",
+      "value": "应用旋转"
+    },
+    {
+      "key": "Alignment Axis",
+      "value": "对齐轴"
+    },
+    {
+      "key": "Behavior On Miss",
+      "value": "未命中时的行为"
+    },
+    {
+      "key": "The component version to use.\n\nVersion 1.0 always ignores triggers. Version 1.1 supports controlling whether triggers can be hit or not.",
+      "value": "要使用的组件版本。\n\n1.0 版始终忽略触发器；1.1 版可以控制射线是否命中触发器。"
+    },
+    {
+      "key": "The transform to start the raycast from. If empty, the transform this component is attached to will be used instead.",
+      "value": "射线检测的起点变换。留空时使用本组件所在对象的变换。"
+    },
+    {
+      "key": "The direction to fire the raycast in. This is applied in the local space of the transform this component is attached to.",
+      "value": "射线发射方向，以本组件所在对象的本地空间计算。"
+    },
+    {
+      "key": "The maximum distance the raycast can travel. A value of zero means the raycast will travel as far as possible.",
+      "value": "射线可检测的最大距离。设为 0 时会尽可能远地检测。"
+    },
+    {
+      "key": "If enabled, the lossy Z scale of the transform the ray starts from will affect the raycast distance.",
+      "value": "启用后，射线起点变换的世界 Z 轴缩放会影响检测距离。"
+    },
+    {
+      "key": "The collision mode used by this raycast, which controls which layers it can hit.",
+      "value": "射线使用的碰撞模式，用于控制可命中的层。"
+    },
+    {
+      "key": "The custom set of layers to use when Collision Mode is set to Hit Custom Layers.",
+      "value": "碰撞模式设为“命中自定义层”时使用的自定义层集合。"
+    },
+    {
+      "key": "The result transform. When this raycast hits a collider, this transform will be moved to the point that was hit.",
+      "value": "结果变换。射线命中碰撞体后，此变换会移动到命中点。"
+    },
+    {
+      "key": "If enabled, this component will rotate the Result Transform so its Alignment Axis faces away from the surface that was hit (the collision normal).",
+      "value": "启用后会旋转结果变换，使其对齐轴朝向命中表面的外侧（碰撞法线方向）。"
+    },
+    {
+      "key": "When applying rotation to the Result Transform, this controls which axis will be aligned with the surface that was hit.",
+      "value": "应用结果旋转时，指定与命中表面对齐的轴。"
+    },
+    {
+      "key": "Controls how the Result Transform is positioned and rotated when the raycast doesn't hit anything.",
+      "value": "控制射线未命中任何对象时结果变换的位置和旋转。"
+    },
+    {
+      "key": "Hitting other players is not supported in this version of VRCRaycast. Set the version to 1.1 above to fix this issue.",
+      "value": "当前 VRCRaycast 版本不支持命中其他玩家。请将上方版本设为 1.1。"
+    },
+    {
+      "key": "A result transform should be assigned, otherwise this component won't do anything.",
+      "value": "应指定结果变换，否则此组件不会产生效果。"
+    },
+    {
+      "key": "At least one selected raycaster has no result transform assigned, which means those raycasters won't do anything.",
+      "value": "至少有一个选中的射线检测组件未指定结果变换，这些组件不会产生效果。"
+    },
+    {
+      "key": "These animator parameters will be passed to the avatar's animator. Enter play mode to preview them.\n",
+      "value": "以下动画参数会传递给人物动画控制器。进入播放模式可预览其数值。\n"
+    },
     {
       "key": "VRC Head Chop",
       "value": "头部隐藏 (VRC Head Chop)"
@@ -1770,6 +1866,58 @@
       "value": "内容管理"
     },
     {
+      "key": "We recommend that you use the VRChat website to manage your content.",
+      "value": "建议使用 VRChat 网站管理已上传的内容。"
+    },
+    {
+      "key": "Worlds",
+      "value": "世界"
+    },
+    {
+      "key": "Avatars",
+      "value": "人物"
+    },
+    {
+      "key": "Test Avatars",
+      "value": "本地测试人物"
+    },
+    {
+      "key": "Fetching Records",
+      "value": "正在获取记录"
+    },
+    {
+      "key": "Fetch updated records from the VRChat server",
+      "value": "从 VRChat 服务器获取最新记录"
+    },
+    {
+      "key": "Fetch",
+      "value": "刷新"
+    },
+    {
+      "key": "Open on web",
+      "value": "在网页中打开"
+    },
+    {
+      "key": "Copy ID",
+      "value": "复制 ID"
+    },
+    {
+      "key": "Delete",
+      "value": "删除"
+    },
+    {
+      "key": "Set Current",
+      "value": "设为当前世界"
+    },
+    {
+      "key": "Avatar Updated",
+      "value": "人物已更新"
+    },
+    {
+      "key": "Failed to change avatar release status",
+      "value": "无法更改人物发布状态"
+    },
+    {
       "key": "Settings",
       "value": "设置"
     },
@@ -1822,6 +1970,18 @@
       "value": "在编辑模式下运行 VRChat 约束"
     },
     {
+      "key": "\"Execute VRChat Constraints in Edit Mode\" is disabled in the SDK Control Panel. Constraints will only run during Play mode.",
+      "value": "SDK 控制面板未启用“在编辑模式下运行 VRChat 约束”，约束只会在播放模式中运行。"
+    },
+    {
+      "key": "One or more of the selected constraints have Freeze To World enabled but are not configured to affect any axes under Constraint Settings. Freezing to the world won't have any affect unless at least one axis is affected.",
+      "value": "一个或多个选中的约束已启用“冻结到世界空间”，但未在“约束设置”中配置任何受影响的轴。至少启用一个受影响的轴后，冻结到世界空间才会生效。"
+    },
+    {
+      "key": "Freeze To World is enabled, but this constraint is not configured to affect any axes under Constraint Settings. Freezing to the world won't have any affect unless at least one axis is affected.",
+      "value": "已启用“冻结到世界空间”，但此约束未在“约束设置”中配置任何受影响的轴。至少启用一个受影响的轴后，冻结到世界空间才会生效。"
+    },
+    {
       "key": "Allow VRChat Constraints to run while Unity is in Edit mode.",
       "value": "允许 VRChat 约束在 Unity 编辑模式下运行。"
     },
@@ -1864,14 +2024,6 @@
     {
       "key": "Choose VRC Client Exe",
       "value": "选择 VRChat 客户端可执行文件"
-    },
-    {
-      "key": "Worlds",
-      "value": "世界"
-    },
-    {
-      "key": "Avatars",
-      "value": "人物"
     }
   ],
   "componentEnums": [
@@ -2239,6 +2391,15 @@
     {"key": "FromReferenceCamera", "value": "跟随参考相机"},
     {"key": "CustomSkybox", "value": "自定义天空盒"},
     {"key": "SolidColor", "value": "纯色"}
+    ,{"key": "Version 1.0", "value": "版本 1.0"}
+    ,{"key": "Version 1.1", "value": "版本 1.1"}
+    ,{"key": "Hit Worlds", "value": "命中世界"}
+    ,{"key": "Hit Players", "value": "命中玩家"}
+    ,{"key": "Hit Worlds And Players", "value": "命中世界与玩家"}
+    ,{"key": "Hit Custom Layers", "value": "命中自定义层"}
+    ,{"key": "Do Nothing", "value": "保持不变"}
+    ,{"key": "Snap To Start", "value": "吸附到起点"}
+    ,{"key": "Snap To End", "value": "吸附到终点"}
   ],
   "componentTitles": [
     {
@@ -2259,35 +2420,39 @@
     },
     {
       "key": "VRC.SDK3.Dynamics.Constraint.Components.VRCAimConstraint",
-      "value": "瞄准约束"
+      "value": "瞄准约束（VRC Aim Constraint）"
     },
     {
       "key": "VRC.SDK3.Dynamics.Constraint.Components.VRCLookAtConstraint",
-      "value": "注视约束"
+      "value": "注视约束（VRC Look At Constraint）"
     },
     {
       "key": "VRC.SDK3.Dynamics.Constraint.Components.VRCParentConstraint",
-      "value": "父级约束"
+      "value": "父级约束（VRC Parent Constraint）"
     },
     {
       "key": "VRC.SDK3.Dynamics.Constraint.Components.VRCPositionConstraint",
-      "value": "位置约束"
+      "value": "位置约束（VRC Position Constraint）"
     },
     {
       "key": "VRC.SDK3.Dynamics.Constraint.Components.VRCRotationConstraint",
-      "value": "旋转约束"
+      "value": "旋转约束（VRC Rotation Constraint）"
     },
     {
       "key": "VRC.SDK3.Dynamics.Constraint.Components.VRCScaleConstraint",
-      "value": "缩放约束"
+      "value": "缩放约束（VRC Scale Constraint）"
     },
     {
       "key": "VRC.SDK3.Dynamics.Constraint.Components.VRCWorldUpConstraint",
-      "value": "世界上方向约束"
+      "value": "世界上方向约束（VRC World Up Constraint）"
     },
     {
       "key": "VRC.SDK3.Avatars.Components.VRCAvatarDescriptor",
       "value": "人物描述器（VRC Avatar Descriptor）"
+    },
+    {
+      "key": "VRC.SDK3.Avatars.Components.VRCRaycast",
+      "value": "射线检测（VRC Raycast）"
     },
     {
       "key": "VRC.SDKBase.VRCPreviewOverride",
@@ -2393,6 +2558,10 @@
     {
       "key": "VRC Head Chop",
       "value": "头部隐藏 (VRC Head Chop)"
+    },
+    {
+      "key": "VRC Raycast",
+      "value": "射线检测（VRC Raycast）"
     },
     {
       "key": "VRC Aim Constraint",

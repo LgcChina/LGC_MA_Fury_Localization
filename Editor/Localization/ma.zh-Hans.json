@@ -2172,7 +2172,7 @@
     },
     {
       "path": "Modular Avatar/MA Shape Changer",
-      "text": "形态切换 (MA Shape Changer)",
+      "text": "形态键切换 (MA Shape Changer)",
       "typeName": "nadena.dev.modular_avatar.core.ModularAvatarShapeChanger"
     },
     {

@@ -1,4 +1,4 @@
-// LGC_VRCMAFury_中文拓展 v2.3.7 — SDK inspector adapter
+// LGC_VRCMAFury_中文拓展 v2.3.9 — SDK inspector adapter
 // Translate GUI calls in actual SDK editor methods, including inherited generic editors and list callbacks.
 using System;
 using System.Collections.Generic;
@@ -31,6 +31,7 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
             "AnimatorFaceTrackingBlendshapesSetEditor", "VRC.SDK3A.Editor.FaceTrackingDrawerUtility",
             "VRC.SDK3A.Editor.FaceTrackingParameterBehaviorDrawer", "VRC.SDK3A.Editor.FaceTrackingBlendshapesSetDrawer",
             "VRC.SDK3A.Editor.FaceTrackingPickers",
+            "VRC.SDK3.Avatars.Components.Editor.VRCRaycastEditor",
             "VRC.SDK3.Editor.VRCInspectorBase", "VRC.SDK3.Editor.VRCSceneDescriptorEditor3",
             "VRC.SDK3.Editor.VRCPickupEditor3", "VRC.SDK3.Editor.VRCPlayerStationEditor3",
             "VRC.SDK3.Editor.VRCSpatialAudioSourceEditor3", "VRC.SDK3.Editor.VRCBillboardEditor",
@@ -63,6 +64,12 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
             }
             foreach (var type in types)
             {
+                // Harmony patches the shared native body of constructed generic methods. Patching
+                // VRCConstraintEditor<VRCScaleConstraintBase>.OnInspectorGUI therefore makes the
+                // Parent/Position/Rotation editors execute a Scale-only cast and breaks every
+                // constraint inspector. Concrete derived methods and the safe property hooks below
+                // still provide localized labels without touching that shared generic body.
+                if (type.IsConstructedGenericType) continue;
                 MethodInfo[] methods;
                 try { methods = type.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly); }
                 catch { continue; }
@@ -98,6 +105,7 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
                     }
             var title = AccessTools.Method(typeof(ObjectNames), "GetInspectorTitle", new[] { typeof(UnityEngine.Object), typeof(bool) });
             if (title != null) TryPatch(title, null, nameof(TitlePostfix));
+            ConstraintDisplayPatches.Apply();
             ComponentMenus.Apply();
             if (!IsApplied) VrcSdkLocalization.Note("未能接入 SDK 字段绘制入口；组件标题和菜单不代表字段已启用。");
             else VrcSdkLocalization.Note("SDK 原检查器显示入口已接入（" + MethodCount + " 个绘制方法）。");
@@ -132,6 +140,7 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
             if (target == null) return false;
             var name = target.GetType().FullName;
             return name != null && (name.StartsWith("VRC.SDK3.Dynamics.", StringComparison.Ordinal) ||
+                name == "VRC.SDK3.Avatars.Components.VRCRaycast" ||
                 name == "VRC.SDK3.Avatars.Components.VRCAvatarDescriptor" ||
                 name == "VRC.SDKBase.VRCPreviewOverride" || name == "VRC.Core.PipelineManager" ||
                 WorldComponentPatches.IsWorldTarget(target));
@@ -167,7 +176,7 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
         }
         private static void TitlePostfix(UnityEngine.Object __0, ref string __result)
         {
-            if (!VrcSdkLocalization.IsApplied || __0 == null) return;
+            if (!VrcSdkLocalization.IsApplied || !VrcSdkLocalization.TitleTranslationEnabled || __0 == null) return;
             var title = TranslationCatalog.ComponentTitle(__0.GetType().FullName);
             if (__0.GetType().FullName == "VRC.Core.PipelineManager" && WorldComponentPatches.IsWorldSdk)
                 title = "世界蓝图ID（Pipeline Manager）";
@@ -180,6 +189,7 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
             WorldComponentPatches.SetOff();
             InspectorCount = MethodCount = 0;
             activeMethods.Clear();
+            ConstraintDisplayPatches.SetOff();
             ComponentMenus.SetOff();
             try { Harmony.UnpatchAll(HarmonyId); } catch { }
         }

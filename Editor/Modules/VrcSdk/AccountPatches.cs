@@ -1,4 +1,4 @@
-// LGC_VRCMAFury_中文拓展 v2.3.7 — VRChat SDK adapter
+// LGC_VRCMAFury_中文拓展 v2.3.9 — VRChat SDK adapter
 // Translate explicit account and settings render methods; preserve credentials, settings values and SDK callbacks.
 using System;
 using System.Collections.Generic;
@@ -42,12 +42,8 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
             // Settings methods use call-site translation only: never rewrite preference keys or setting values.
             PatchSettingsMethod(panelType, "ShowSettings");
             PatchSettingsMethod(panelType, "OnVRCInstallPathGUI");
-            var content = AccessTools.DeclaredMethod(panelType, "ShowContent", Type.EmptyTypes);
-            if (content != null)
-            {
-                try { Harmony.Patch(content, transpiler: new HarmonyMethod(typeof(AccountPatches), nameof(ContentTranspiler))); }
-                catch (Exception e) { VrcSdkLocalization.Note("SDK 内容管理按钮入口已跳过：" + e.GetBaseException().Message); }
-            }
+            foreach (var name in new[] { "ShowContent", "OnGUIUserInfo", "AvatarsListGUI", "TestAvatarsListGUI", "WorldsListGUI" })
+                PatchContentMethod(panelType, name);
             Type avatarBuilder = null;
             foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
             {
@@ -106,20 +102,20 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
             catch { VrcSdkLocalization.Note("SDK 设置页入口不兼容，已跳过：" + name); }
         }
 
-        private static IEnumerable<CodeInstruction> ContentTranspiler(IEnumerable<CodeInstruction> instructions)
+        private static void PatchContentMethod(Type type, string name)
         {
-            // Translate only these two fixed button captions; URLs, fetches and user content stay unchanged.
-            foreach (var original in instructions)
+            try
             {
-                var instruction = new CodeInstruction(original);
-                if (instruction.opcode == OpCodes.Ldstr && (instruction.operand as string == "Worlds" || instruction.operand as string == "Avatars"))
-                {
-                    yield return instruction;
-                    yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(TranslationCatalog), nameof(TranslationCatalog.ContentText)));
-                }
-                else yield return instruction;
+                var method = AccessTools.DeclaredMethod(type, name);
+                if (method == null || method.GetMethodBody() == null)
+                { VrcSdkLocalization.Note("SDK 内容管理入口不存在，已跳过：" + name); return; }
+                Harmony.Patch(method, transpiler: new HarmonyMethod(typeof(AccountPatches), nameof(ContentTranspiler)));
             }
+            catch (Exception e) { VrcSdkLocalization.Note("SDK 内容管理入口已跳过：" + name + "（" + e.GetBaseException().Message + "）"); }
         }
+
+        private static IEnumerable<CodeInstruction> ContentTranspiler(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
+            => DisplayCalls.Rewrite(instructions, generator, false, false, true);
 
         private static IEnumerable<CodeInstruction> SettingsTranspiler(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
             => DisplayCalls.Rewrite(instructions, generator, true);

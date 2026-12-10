@@ -1,4 +1,4 @@
-// LGC_VRCMAFury_中文拓展 v2.3.7 — VRCFury adapter
+// LGC_VRCMAFury_中文拓展 v2.3.9 — VRCFury adapter
 // Translate menu captions only. Component paths, callbacks, selection data and menu priorities stay original.
 using System;
 using System.Collections.Generic;
@@ -117,7 +117,7 @@ namespace LgcChina.MaFuryLocalization.Vrcfury
         }
         private static void InspectorTitlePostfix(UnityEngine.Object __0, ref string __result)
         {
-            if (__0 == null || !VrcfuryLocalization.IsApplied) return;
+            if (__0 == null || !VrcfuryLocalization.IsApplied || !VrcfuryLocalization.TitleTranslationEnabled) return;
             try
             {
                 var translated = TranslationCatalog.ComponentTitle(__0.GetType().FullName);

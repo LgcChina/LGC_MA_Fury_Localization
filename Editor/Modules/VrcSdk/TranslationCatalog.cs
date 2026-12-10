@@ -1,4 +1,4 @@
-// LGC_VRCMAFury_中文拓展 v2.3.7 — VRChat SDK adapter
+// LGC_VRCMAFury_中文拓展 v2.3.9 — VRChat SDK adapter
 // Load an immutable replacement snapshot; malformed JSON keeps the last successful dictionaries.
 using System;
 using System.Collections.Generic;
@@ -84,7 +84,11 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
         internal static string ComponentText(string source)
         {
             if (source == null || !VrcSdkLocalization.IsApplied) return source;
-            return active.Entries.TryGetValue(source, out var text) ? text : source;
+            if (active.Entries.TryGetValue(source, out var text)) return text;
+            const string raycastParameters = "These animator parameters will be passed to the avatar's animator. Enter play mode to preview them.\n";
+            if (source.StartsWith(raycastParameters, StringComparison.Ordinal))
+                return "以下动画参数会传递给人物动画控制器。进入播放模式可预览其数值。\n" + source.Substring(raycastParameters.Length);
+            return source;
         }
 
         internal static string WorldComponentText(string source)
@@ -113,8 +117,34 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
 
         internal static string ContentText(string source)
         {
-            if (!VrcSdkLocalization.IsApplied || !AccountPatches.IsApplied) return source;
-            if (source != "Worlds" && source != "Avatars") return source;
+            if (source == null || !VrcSdkLocalization.IsApplied || !AccountPatches.IsApplied) return source;
+            if (active.Account.TryGetValue(source, out var translated)) return translated;
+            if (source.StartsWith("Release Status: ", StringComparison.Ordinal))
+                return "发布状态：" + ContentStatus(source.Substring("Release Status: ".Length));
+            if (source.StartsWith("Make ", StringComparison.Ordinal))
+                return "设为" + ContentStatus(source.Substring("Make ".Length));
+            if (source.EndsWith(" (Current)", StringComparison.Ordinal))
+                return source.Substring(0, source.Length - " (Current)".Length) + "（当前）";
+            if (source.StartsWith("Delete ", StringComparison.Ordinal) && source.EndsWith("?", StringComparison.Ordinal))
+                return "删除“" + source.Substring("Delete ".Length, source.Length - "Delete ".Length - 1) + "”？";
+            const string deletePrefix = "Are you sure you want to delete ";
+            const string deleteSuffix = "? This cannot be undone.";
+            if (source.StartsWith(deletePrefix, StringComparison.Ordinal) && source.EndsWith(deleteSuffix, StringComparison.Ordinal))
+                return "确定要删除“" + source.Substring(deletePrefix.Length, source.Length - deletePrefix.Length - deleteSuffix.Length) + "”吗？此操作无法撤销。";
+            return source;
+        }
+
+        internal static string ContentLiteral(string source)
+        {
+            if (source == null || !VrcSdkLocalization.IsApplied || !AccountPatches.IsApplied) return source;
+            if (active.Account.TryGetValue(source, out var translated)) return translated;
+            return source;
+        }
+
+        private static string ContentStatus(string source)
+        {
+            if (source == "public") return "公开";
+            if (source == "private") return "私有";
             return active.Account.TryGetValue(source, out var translated) ? translated : source;
         }
 

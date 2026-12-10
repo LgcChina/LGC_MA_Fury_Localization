@@ -1,4 +1,4 @@
-// LGC_VRCMAFury_中文拓展 v2.3.7 — VRCFury adapter
+// LGC_VRCMAFury_中文拓展 v2.3.9 — VRCFury adapter
 // Optional display hooks for features, actions and SPS. Serialized values and original package files are untouched.
 using System;
 using System.Collections.Generic;
@@ -19,6 +19,7 @@ namespace LgcChina.MaFuryLocalization.Vrcfury
         internal const string PackageName = LocalizationTool.PackageName;
         private const string HarmonyId = PackageName + ".vrcfury.ui";
         private const string EnabledKey = PackageName + ".vrcfury.enabled";
+        private const string TitleEnabledKey = PackageName + ".vrcfury.titles.enabled";
         private static readonly Harmony Harmony = new Harmony(HarmonyId);
         private static readonly HashSet<MethodBase> patched = new HashSet<MethodBase>();
         private static readonly List<WeakReference<VisualElement>> roots = new List<WeakReference<VisualElement>>();
@@ -33,6 +34,7 @@ namespace LgcChina.MaFuryLocalization.Vrcfury
         internal static string Status { get; private set; } = "等待接入 VRCFury";
         internal static string VrcfuryVersion { get; private set; } = "未知";
         internal static string Details => string.Join("\n", notes);
+        internal static bool TitleTranslationEnabled => SessionState.GetBool(TitleEnabledKey, true);
 
         private static Type FindType(string name)
         {
@@ -185,7 +187,7 @@ namespace LgcChina.MaFuryLocalization.Vrcfury
 
         private static void TitlePrefix(ref string __0)
         {
-            try { if (IsApplied) __0 = TranslationCatalog.Title(__0); } catch { }
+            try { if (IsApplied && TitleTranslationEnabled) __0 = TranslationCatalog.Title(__0); } catch { }
         }
         private static void DialogPrefix3(ref string __0, ref string __1, ref string __2)
         {
@@ -407,6 +409,11 @@ namespace LgcChina.MaFuryLocalization.Vrcfury
         internal static void Toggle()
         {
             SessionState.SetBool(EnabledKey, !IsApplied);
+            Initialize();
+        }
+        internal static void ToggleTitleTranslations()
+        {
+            SessionState.SetBool(TitleEnabledKey, !TitleTranslationEnabled);
             Initialize();
         }
         internal static void Reload()

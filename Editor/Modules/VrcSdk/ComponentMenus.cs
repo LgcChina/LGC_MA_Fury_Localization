@@ -1,4 +1,4 @@
-// LGC_VRCMAFury_中文拓展 v2.3.7 — SDK Add Component display
+// LGC_VRCMAFury_中文拓展 v2.3.9 — SDK Add Component display
 // Localize labels/search captions in the VRChat subtree, preserving every command, ID and original menu path.
 using System;
 using System.Collections.Generic;

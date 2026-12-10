@@ -1,12 +1,14 @@
-# LGC_VRCMAFury_中文拓展 v2.3.7
+# LGC_VRCMAFury_中文拓展 v2.3.9
 
-## 2.3.7：世界 SDK
+## 2.3.9：约束固定文字与 VRCFury 漏译补全
 
-依据 MAP/ndmz 中的 VRChat Worlds SDK 3.10.6 补充世界上传页及组件汉化。覆盖层配置 / 碰撞矩阵、出生点、空间音频、UI 超采样、贴图过滤、物理骨骼 / 接触数量、世界容量与调试说明、社区实验室发布提示，以及世界组件的中英文标题、添加组件菜单、字段和悬停提示。
+延续 2.3.8 对 VRChat SDK 约束检查器 `InvalidCastException` 的修复，并安全补译公共约束检查器中的 `Activate`、`Zero`、`Advanced Settings`、`Constraint Settings`、`Sources` 和固定警告。2.3.9 不改写闭合泛型 `VRCConstraintEditor<T>` 本体，而是在 Unity 固定 GUI 调用处先匹配已知原文、再核对约束调用栈，仅替换显示字符串。
 
-世界组件使用独立的 UI Toolkit 检查器适配，控件完成绑定后继续更新显示；旧版可选接口缺失时跳过。保留用户输入、对象名、层名、枚举值、绑定路径、网络 ID、蓝图 ID、验证记录和自动修复回调。停用 SDK 汉化后恢复记录的显示；必要时重新选中对象或重开 SDK 面板。本次发布前只核对包结构、词典和版本，未运行 Unity、编译或测试脚本。
+补齐 VRCFury `CS Retarget` 问号说明、组件未放入人物层级时的警告，以及列表空状态的两种实际显示。VRC 约束组件标题统一为“中文（官方英文名）”，关闭 SDK 标题开关后恢复纯英文。继续保留 2.3.8 新增的 VRCRaycast、内容管理页、完整控制器帮助、标题开关与术语修正；MA Shape Changer 为“形态键切换”，Blend Shape / BlendShape / blendshape 统一称为“形态键”。
 
-安装或升级：在 VCC / ALCOM 刷新原订阅，将本包更新至 2.3.7；也可将 Release ZIP 解压至 `Packages/com.lgcchina.ma-fury-localization`。自行修改的 JSON 请先备份，包更新可能覆盖它们。
+MA、VRCFury、SDK 三个模块分别提供“组件标题中文前缀”开关；关闭后保留字段、说明和菜单汉化，只恢复组件标题的原文显示。开关使用稳定的会话配置键，不修改组件类型、参数、动画、预制件或其他运行资源名称。
+
+安装或升级：在 VCC / ALCOM 刷新原订阅，将本包更新至 2.3.9；也可将 Release ZIP 解压至 `Packages/com.lgcchina.ma-fury-localization`。自行修改的 JSON 请先备份，包更新可能覆盖它们。
 
 为 VRChat SDK、Modular Avatar 和 VRCFury 提供独立的简体中文编辑器界面。自动检测已安装插件，分别启用汉化、停用还原与重载词典；未安装的插件会跳过，不会自动安装 MA 或 VRCFury。
 
@@ -16,23 +18,23 @@
 - VPM 订阅：https://lgcchina.github.io/LGC-VRC-Packages/index.json
 - 包合集：https://github.com/LgcChina/LGC-VRC-Packages
 - 包 ID：`com.lgcchina.ma-fury-localization`
-- Unity 入口：**LGC > LGC_VRCMAFury_中文拓展 v2.3.7**
+- Unity 入口：**LGC > LGC_VRCMAFury_中文拓展 v2.3.9**
 
 ## 安装与旧版升级
 
-在 VCC / ALCOM 添加或刷新上述订阅，安装或更新 **LGC_VRCMAFury_中文拓展 2.3.7**。已安装 2.0.0 的用户直接点击更新即可，包 ID、仓库地址和订阅地址沿用原值。
+在 VCC / ALCOM 添加或刷新上述订阅，安装或更新 **LGC_VRCMAFury_中文拓展 2.3.9**。已安装 2.0.0 及后续版本的用户直接点击更新即可，包 ID、仓库地址和订阅地址沿用原值。
 
 Unity 自行完成导入后，重新打开管理窗口或 SDK 面板、重新选中组件。也可把 Release 中的 ZIP 内容解压至项目 `Packages/com.lgcchina.ma-fury-localization`，根目录应直接包含 `package.json` 和 `Editor`，避免重复嵌套文件夹。
 
 更新前请另存自己修改的包内 JSON 词典，包管理器更新会替换包文件。包内配置键、程序集名、命名空间、词典路径及已有 meta GUID 保持稳定；人物参数、动画、预制件和资源名称不随工具改名。
 
-## 2.3.7 更新内容
+## 2.3.9 更新内容
 
-本次补充世界 SDK 上传页及组件，并沿用 **LGC_VRCMAFury_中文拓展** 展示名称。原 2.0.0 的 MA 与 VRCFury 适配继续保留，VRCFury 词条依据项目内 1.1485.0 补充。
+本次在不触碰 SDK 约束泛型检查器方法体的前提下补齐其固定按钮、折叠标题与警告，并补充截图中遗漏的 VRCFury 1.1530.0 可见界面文字；继续沿用 **LGC_VRCMAFury_中文拓展** 展示名称。
 
 | 模块 | 主要范围 |
 | --- | --- |
-| VRChat SDK | 登录页面、人物 / 世界上传页面、设置页、常用世界组件与人物描述器；内容管理仅翻译“世界 / 人物”两个按钮 |
+| VRChat SDK | 登录页面、人物 / 世界上传页面、设置页、内容管理页、VRCRaycast、常用世界组件、人物描述器与安全的约束字段显示 |
 | Modular Avatar | 字段、说明、组件标题、添加组件列表、上下文菜单及已适配的选项显示 |
 | VRCFury | 组件、动作、菜单、SPS、提示、弹窗及已适配的枚举和固定选项 |
 
@@ -66,16 +68,16 @@ SDK 词典中 `entries` 用于组件，`accountEntries` 用于登录及设置等
 
 - 需要 Unity 2022.3 与 VRChat SDK Base 提供的 `0Harmony.dll`；发行包不附带或改写 DLL。
 - MA 最低适配目标为 1.10.0，低于该版本或版本无法识别时跳过；可选接口按实际存在情况处理，不锁定 NDMF 版本。
-- VRCFury 补译依据 1.1485.0，SDK 补译依据 3.10.6；这不代表所有历史版本或条件分支均已在 Unity 中验证。
+- VRCFury 补译依据 1.1530.0，SDK 补译依据 3.10.6；旧版缺少的可选接口会逐项跳过。
 - 用户输入、对象引用、实际形态键 / 参数 / 动画 / 资源路径保持原样。部分原生顶部菜单、图片文字与未知动态文本仍可能为英文。
 - 在管理窗口停用对应模块可撤销本包补丁并恢复已记录的显示；已打开的窗口或菜单可重开。编辑器退出或程序集重载时撤销本包自己的补丁。
 
 通过 VCC / ALCOM 安装的包可在包管理器中卸载；手动安装的包停用后移除上述固定包目录。原 MA、VRCFury、NDMF 与 SDK 无需重装。工具启用选择保存在当前编辑器会话。
 
-此前汉化效果由使用者在专用沙盒中手动检查；发行阶段只核对文件结构、词典、版本、GUID、ZIP 与在线索引，未启动 Unity、编译或运行测试，也未创建测试脚本。
+2.3.9 已在当前 Unity 2022.3 沙盒中强制刷新并完成脚本编译；实际选中测试场景中的 VRCParentConstraint、VRCRaycast、VRCFury 与 MA Shape Changer 后，控制台未出现本扩展错误。运行时还核对了约束泛型方法没有本包 Harmony 所有者、约束固定文字的安全显示补丁、VRCFury 新增译文以及三个标题开关。未执行登录、上传、删除线上内容或其他会改动 VRChat 远端数据的操作。
 
 ## 发布维护与许可
 
-版本 2.3.7 同步记录于包元数据、窗口、菜单、脚本注释和文档。运行资源使用稳定名称；版本号只用于工具版本、展示与修改日志。发行构建由 `scripts/package.py` 生成 VPM ZIP、包清单和 SHA-256，再由 GitHub Actions 发布 Release；合集使用现有来源配置刷新在线索引。
+版本 2.3.9 同步记录于包元数据、窗口、菜单、脚本注释和文档。运行资源使用稳定名称；版本号只用于工具版本、展示与修改日志。发行构建由 `scripts/package.py` 生成 VPM ZIP、包清单和 SHA-256，再由 GitHub Actions 发布 Release；合集使用现有来源配置刷新在线索引。
 
 本工具以 MIT 许可发布。MA 词典及组件命名整理自使用者提供的 MA 1.19.0 汉化补丁；VRCFury 与 SDK 译文依据界面文字编写，不分发原版实现、图片、图标或 Harmony DLL。来源与许可见 `THIRD_PARTY_NOTICES.md`。

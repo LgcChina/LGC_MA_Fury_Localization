@@ -1,4 +1,4 @@
-// LGC_VRCMAFury_中文拓展 v2.3.7 — SDK upload page display adapter
+// LGC_VRCMAFury_中文拓展 v2.3.9 — SDK upload page display adapter
 // Scope edits to SDK upload controls and its save/discard sibling. Preserve data, choices and validation records.
 using System;
 using System.Collections.Generic;

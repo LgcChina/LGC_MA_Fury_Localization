@@ -1,4 +1,4 @@
-// LGC_VRCMAFury_中文拓展 v2.3.7 — VRCFury adapter
+// LGC_VRCMAFury_中文拓展 v2.3.9 — VRCFury adapter
 // Atomic dictionary reload; exact text, display titles, enum captions and anchored templates.
 using System;
 using System.Collections.Generic;
@@ -54,6 +54,7 @@ namespace LgcChina.MaFuryLocalization.Vrcfury
         {
             if (source == null || !VrcfuryLocalization.IsApplied) return source;
             var snapshot = active;
+            if (!VrcfuryLocalization.TitleTranslationEnabled && snapshot.Titles.ContainsKey(source)) return source;
             if (snapshot.Texts.TryGetValue(source, out var translated)) return translated;
             foreach (var rule in snapshot.Patterns)
             {

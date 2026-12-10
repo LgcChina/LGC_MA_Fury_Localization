@@ -1,4 +1,4 @@
-// LGC_VRCMAFury_中文拓展 v2.3.7 — World SDK UI Toolkit inspectors
+// LGC_VRCMAFury_中文拓展 v2.3.9 — World SDK UI Toolkit inspectors
 // Translate SDK-owned captions after binding; preserve property paths, input values and object names.
 using System;
 using System.Collections.Generic;

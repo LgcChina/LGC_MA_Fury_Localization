@@ -1,4 +1,4 @@
-// LGC_VRCMAFury_中文拓展 v2.3.7
+// LGC_VRCMAFury_中文拓展 v2.3.9
 // Shared window and lifecycle. Each optional plugin owns its translations, state and Harmony patches.
 using System;
 using UnityEditor;
@@ -9,7 +9,7 @@ namespace LgcChina.MaFuryLocalization
     [InitializeOnLoad]
     internal static class LocalizationTool
     {
-        internal const string Version = "2.3.7";
+        internal const string Version = "2.3.9";
         internal const string PackageName = "com.lgcchina.ma-fury-localization";
 
         static LocalizationTool()
@@ -69,6 +69,7 @@ namespace LgcChina.MaFuryLocalization
                 ModularAvatar.MaLocalization.Status, ModularAvatar.MaLocalization.Details,
                 ModularAvatar.MaLocalization.IsInstalled, ModularAvatar.MaLocalization.IsApplied,
                 ModularAvatar.MaLocalization.Toggle, ModularAvatar.MaLocalization.ReloadTranslations,
+                ModularAvatar.MaLocalization.TitleTranslationEnabled, ModularAvatar.MaLocalization.ToggleTitleTranslations,
                 "MA", "ma.zh-Hans.json");
             EditorGUILayout.LabelField("MA 最低适配目标：1.10.0；不兼容的可选界面会跳过。", EditorStyles.wordWrappedMiniLabel);
             EditorGUILayout.Space();
@@ -77,6 +78,7 @@ namespace LgcChina.MaFuryLocalization
                 Vrcfury.VrcfuryLocalization.Status, Vrcfury.VrcfuryLocalization.Details,
                 Vrcfury.VrcfuryLocalization.IsInstalled, Vrcfury.VrcfuryLocalization.IsApplied,
                 Vrcfury.VrcfuryLocalization.Toggle, Vrcfury.VrcfuryLocalization.Reload,
+                Vrcfury.VrcfuryLocalization.TitleTranslationEnabled, Vrcfury.VrcfuryLocalization.ToggleTitleTranslations,
                 "VRCFury", "vrcfury.zh-Hans.json");
             EditorGUILayout.HelpBox("VRCFury 已扩展至组件、动作、菜单及 SPS 面板。组件与动作名称保留英文便于搜索。"
                 + "新建或展开界面后可稍等片刻；未匹配的词条保持原文。", MessageType.None);
@@ -86,6 +88,7 @@ namespace LgcChina.MaFuryLocalization
                 VrcSdk.VrcSdkLocalization.Status, VrcSdk.VrcSdkLocalization.Details,
                 VrcSdk.VrcSdkLocalization.IsInstalled, VrcSdk.VrcSdkLocalization.IsApplied,
                 VrcSdk.VrcSdkLocalization.Toggle, VrcSdk.VrcSdkLocalization.Reload,
+                VrcSdk.VrcSdkLocalization.TitleTranslationEnabled, VrcSdk.VrcSdkLocalization.ToggleTitleTranslations,
                 "SDK", "vrcsdk.zh-Hans.json");
             EditorGUILayout.HelpBox("SDK 已包含常用组件、可播放层、眼球运动 / 面捕提示、登录页面、上传页面及设置页正文。"
                 + "SDK 窗口可关闭后重开；组件可重新选中，未匹配文字保持原文。", MessageType.None);
@@ -94,7 +97,7 @@ namespace LgcChina.MaFuryLocalization
         }
 
         private static void DrawModule(string title, string version, string status, string details,
-            bool installed, bool applied, Action toggle, Action reload, string shortName, string dictionary)
+            bool installed, bool applied, Action toggle, Action reload, bool titlesEnabled, Action toggleTitles, string shortName, string dictionary)
         {
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
             EditorGUILayout.LabelField(title, EditorStyles.boldLabel);
@@ -103,6 +106,7 @@ namespace LgcChina.MaFuryLocalization
             EditorGUI.BeginDisabledGroup(!installed);
             if (GUILayout.Button(applied ? "停用 " + shortName + " 并恢复原版显示" : "启用 " + shortName + " 中文")) toggle();
             if (GUILayout.Button("重新加载 " + shortName + " 词典")) reload();
+            if (GUILayout.Button((titlesEnabled ? "停用 " : "启用 ") + shortName + " 组件标题中文前缀")) toggleTitles();
             EditorGUI.EndDisabledGroup();
             EditorGUILayout.LabelField("词典：" + dictionary, EditorStyles.wordWrappedMiniLabel);
             if (!string.IsNullOrEmpty(details)) EditorGUILayout.HelpBox(details, MessageType.None);

@@ -1,3 +1,40 @@
+## 2.3.9 — 2026-12-11（正式发布）
+
+### 更新内容
+
+- 补齐 SDK VRC 约束公共检查器中的 `Activate`、`Zero`、`Advanced Settings`、`Constraint Settings`、`Sources` 及三条固定警告。实现改为补丁 Unity 固定 GUI API：先快速匹配白名单原文，仅命中后检查调用栈是否来自 `VRCConstraintEditor<T>`，只替换显示字符串；不补丁泛型检查器方法体，因此不会重新引入 Scale / Parent 等约束间的错误强制转换。
+- VRC Aim / Look At / Parent / Position / Rotation / Scale / World Up Constraint 的组件标题统一为“中文（官方英文名）”；关闭 SDK“组件标题中文前缀”后仍显示官方纯英文标题。
+- 补齐截图中的 VRCFury `CS Retarget` 问号说明、组件不在人物层级内时的完整警告、`List is empty` 空状态；保留 VRCFury 自己的元素、回调、用户输入和序列化数据。
+- 工具窗口、菜单、全部脚本版本注释、包元数据、README、词典说明、第三方声明与修改日志同步为 2.3.9；包 ID、程序集名、配置键、已有资源名称和 GUID 保持稳定。
+
+### 安装方式与注意事项
+
+- VCC / ALCOM 刷新原订阅并更新至 2.3.9；也可将 Release ZIP 解压到 `Packages/com.lgcchina.ma-fury-localization`。更新包内 JSON 前请先备份自定义译文。
+- Unity 完成导入后，从 `LGC > LGC_VRCMAFury_中文拓展 v2.3.9` 打开管理窗口。重新选中约束和 VRCFury 组件；已展开的问号说明可关闭后重开。
+- 约束固定文字的调用栈检查只在命中少量已知英文时执行，并短暂缓存同一编辑器视图中一次连续绘制的正向结果；其他 `GUILayout.Button`、`EditorGUILayout.Foldout` 和 `HelpBox` 调用立即返回，不翻译用户文本或其他工具界面。
+- 已通过 MCP-FOR-UNITY 强制刷新并完成 Unity 脚本编译；实际选择 VRCParentConstraint 与 VRCFury 测试组件后核对显示、Harmony 所有者和控制台。未执行账号登录、上传、发布状态修改、删除线上内容等远端写入操作。
+
+## 2.3.8 — 2026-12-11（沙盒修订）
+
+### 更新内容
+
+- 确认 SDK 约束组件的 `InvalidCastException` 来自本扩展：Harmony 改写闭合泛型 `VRCConstraintEditor<T>.OnInspectorGUI` 后，运行时共享的泛型方法体固定到了 `VRCScaleConstraintBase`，导致 Parent / Position / Rotation 等约束被错误强转。现已禁止改写构造泛型检查器方法，保留安全的具体检查器、属性标签、枚举和标题显示入口。
+- 新增 VRCRaycast 检查器适配：字段、悬停说明、版本 / 碰撞 / 未命中枚举、运行警告、组件标题及添加组件菜单使用中文显示；参数实际名称和运行值保持原样。
+- 内容管理页从仅翻译“世界 / 人物”按钮扩展到推荐说明、测试人物、获取记录、刷新、网页入口、发布状态、复制 ID、删除确认和当前世界等显示；人物 / 世界名称、ID、搜索内容、URL 与原回调不变。
+- 依据项目内 VRCFury 1.1530.0 补充完整控制器问号帮助，包括全局参数、平滑参数、路径重写、参数注入和覆盖移动控制器，并补充 Poiyomi 材质后缀、触觉胶囊高度、SPS 半径偏移等新说明。
+- 修正 `MA Shape Changer` 为“形态键切换”；Blend Shape、BlendShape、blendshape 的中文术语继续统一为“形态键”，不修改用户实际形态键名称。
+- MA、VRCFury、SDK 分别增加“组件标题中文前缀”开关。关闭标题前缀不会停用字段、帮助、菜单和其他界面翻译；配置键保持稳定且只保存在当前编辑器会话。
+- 工具窗口、菜单、脚本注释、包元数据、README、词典说明与修改日志同步为 2.3.8；包 ID、程序集名、词典路径、已有 meta GUID 及运行资源名称不变。
+
+### 安装方式与注意事项
+
+- VCC / ALCOM 刷新原订阅并更新至 2.3.8；也可将 Release ZIP 解压到 `Packages/com.lgcchina.ma-fury-localization`。更新包内 JSON 前请先备份自定义译文。
+- Unity 完成导入后，从 `LGC > LGC_VRCMAFury_中文拓展 v2.3.8` 打开管理窗口。约束、VRCRaycast 与其他组件请重新选中；SDK 内容管理页和 VRCFury 已打开的检查器可关闭后重开。
+- 约束公共泛型检查器不再执行字符串 IL 转译，因此少量由该公共方法直接绘制的固定按钮或折叠标题可能保留英文；这是避免跨约束类型共享错误动态方法的兼容性保护，属性标签、枚举和具体约束绘制入口仍可翻译。
+- 标题开关只控制扩展添加在组件标题前的中文显示，不会改名组件类型、场景对象、参数、形态键、动画、预制件或资源。
+- 已通过 MCP-FOR-UNITY 强制刷新并完成 Unity 脚本编译；实际选中测试场景中的 VRCParentConstraint、VRCRaycast、VRCFury 与 MA Shape Changer 后控制台为零错误 / 零警告。反射检查确认 `VRCConstraintEditor<VRCParentConstraintBase>.OnInspectorGUI` 不再包含本包 Harmony 补丁，三个标题开关及内容管理动态译文按预期切换。
+- 未执行账号登录、上传、发布状态修改、删除线上内容等远端写入操作；内容管理按钮保留 SDK 原始回调，仅验证了补丁所有者与翻译函数输出。
+
 ## 2.3.7 — 2026-11-21（正式发布）
 
 ### 更新内容

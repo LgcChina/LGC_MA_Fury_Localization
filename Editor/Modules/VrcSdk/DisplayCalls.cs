@@ -1,4 +1,4 @@
-// LGC_VRCMAFury_中文拓展 v2.3.7 — SDK GUI call-site translation
+// LGC_VRCMAFury_中文拓展 v2.3.9 — SDK GUI call-site translation
 // Rewrite only display arguments at SDK-owned GUI call sites. Input values, paths and API calls are untouched.
 using System;
 using System.Collections.Generic;
@@ -14,10 +14,19 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
 {
     internal static class DisplayCalls
     {
-        internal static IEnumerable<CodeInstruction> Rewrite(IEnumerable<CodeInstruction> source, ILGenerator generator, bool account, bool panel = false)
+        internal static IEnumerable<CodeInstruction> Rewrite(IEnumerable<CodeInstruction> source, ILGenerator generator, bool account, bool panel = false, bool content = false)
         {
             foreach (var instruction in source)
             {
+                if (content && instruction.opcode == OpCodes.Ldstr && instruction.operand is string)
+                {
+                    // Content-manager source literals are safe to translate before they are
+                    // combined with user names or server values. Dynamic button/dialog strings
+                    // are handled below, while user-provided LabelField values are never wrapped.
+                    yield return instruction;
+                    yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(DisplayCalls), nameof(ContentLiteral)));
+                    continue;
+                }
                 var called = instruction.operand as MethodInfo;
                 if (panel && called != null && called.DeclaringType == typeof(EditorWindow) && called.Name == "set_titleContent" &&
                     (instruction.opcode == OpCodes.Call || instruction.opcode == OpCodes.Callvirt))
@@ -35,6 +44,12 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
                 }
                 if (instruction.opcode != OpCodes.Call || called == null || !called.IsStatic)
                 { yield return instruction; continue; }
+                if (content && called.DeclaringType == typeof(string) && called.Name == "Concat" && called.ReturnType == typeof(string))
+                {
+                    yield return instruction;
+                    yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(DisplayCalls), nameof(ContentText)));
+                    continue;
+                }
                 // Preserve overloads and return values by invoking the original GUI call after translation.
                 var replacement = PropertyReplacement(called);
                 if (!account && !panel && replacement != null)
@@ -44,6 +59,15 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
                     continue;
                 }
                 var slots = DisplaySlots(called);
+                if (content)
+                {
+                    var owner = called.DeclaringType;
+                    var dynamicContent = owner == typeof(EditorUtility) &&
+                            (called.Name == "DisplayDialog" || called.Name == "DisplayDialogComplex") ||
+                        (owner == typeof(GUILayout) || owner == typeof(GUI)) &&
+                            (called.Name == "Button" || called.Name == "RepeatButton");
+                    if (!dynamicContent) slots.Clear();
+                }
                 if (slots.Count == 0) { yield return instruction; continue; }
                 var parameters = called.GetParameters();
                 if (parameters.Any(p => p.ParameterType.IsByRef || p.ParameterType.IsPointer))
@@ -56,8 +80,8 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
                     prefix.Add(new CodeInstruction(OpCodes.Ldloc, locals[i]));
                     if (!slots.Contains(i)) continue;
                     var helper = parameters[i].ParameterType == typeof(string)
-                        ? panel ? nameof(PanelText) : account ? nameof(AccountText) : nameof(ComponentText)
-                        : panel ? nameof(PanelContent) : account ? nameof(AccountContent) : nameof(ComponentContent);
+                        ? panel ? nameof(PanelText) : content ? nameof(ContentText) : account ? nameof(AccountText) : nameof(ComponentText)
+                        : panel ? nameof(PanelContent) : content ? nameof(ContentContent) : account ? nameof(AccountContent) : nameof(ComponentContent);
                     prefix.Add(new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(DisplayCalls), helper)));
                 }
                 var call = new CodeInstruction(instruction);
@@ -123,6 +147,8 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
 
         internal static string ComponentText(string source) => TranslationCatalog.ComponentText(source);
         internal static string AccountText(string source) => TranslationCatalog.AccountText(source);
+        internal static string ContentLiteral(string source) => TranslationCatalog.ContentLiteral(source);
+        internal static string ContentText(string source) => TranslationCatalog.ContentText(source);
         internal static string PanelText(string source) => TranslationCatalog.PanelText(source);
         internal static GUIContent PanelContent(GUIContent original)
         {
@@ -140,6 +166,13 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
         }
         internal static GUIContent ComponentContent(GUIContent original) => Translate(original, false);
         internal static GUIContent AccountContent(GUIContent original) => Translate(original, true);
+        internal static GUIContent ContentContent(GUIContent original)
+        {
+            if (original == null) return null;
+            var text = ContentText(original.text);
+            var tooltip = ContentText(original.tooltip);
+            return text == original.text && tooltip == original.tooltip ? original : new GUIContent(original) { text = text, tooltip = tooltip };
+        }
         private static GUIContent PropertyLabel(SerializedProperty property, GUIContent label)
         {
             if (!VrcSdkLocalization.IsApplied || property == null || property.propertyPath == "m_Script") return label;

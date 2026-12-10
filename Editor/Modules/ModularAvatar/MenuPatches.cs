@@ -1,4 +1,4 @@
-// LGC_VRCMAFury_中文拓展 v2.3.7 — Modular Avatar adapter
+// LGC_VRCMAFury_中文拓展 v2.3.9 — Modular Avatar adapter
 // Optional menu and inspector-title display patches. Preserve all original commands and component identities.
 using System;
 using System.Collections.Generic;
@@ -120,7 +120,7 @@ namespace LgcChina.MaFuryLocalization.ModularAvatar
         {
             try
             {
-                if (__0 == null) return;
+                if (__0 == null || !MaLocalization.TitleTranslationEnabled) return;
                 var type = __0.GetType();
                 if (!type.Assembly.GetName().Name.StartsWith("nadena.dev.modular-avatar", StringComparison.Ordinal)) return;
                 if (TranslationCatalog.ComponentTypes.TryGetValue(type.FullName, out var translated))

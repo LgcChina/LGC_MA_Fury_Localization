@@ -1,6 +1,34 @@
 {
-  "_description": "LGC_VRCMAFury_中文拓展 2.3.6；已适配 VRCFury 1.1485.0，补充 SPS 引导路径和常用新增界面文字。",
+  "_description": "LGC_VRCMAFury_中文拓展 2.3.9；按项目内 VRCFury 1.1530.0 补充帮助按钮、SPS 与常用新增界面文字。",
   "entries": [
+    {
+      "key": "VRCFury normally renames all merged parameters so that they will never conflict with parameters already existing on the avatar / other copies of this prefab.\n\nParameters in this list will have their name kept as is, allowing you to interact with parameters in the avatar itself or other instances of the prop. Note that VRChat global parameters (such as gestures) are included by default.\n\nIf you want to make all parameters global, you can enter a *\n\nYou can also make a specific prefix global by adding a * to the end: MyGlobalParams/*\n\nIf you want to make all parameters global except for a few, you can mark specific parameters as not global by prefixing them with a !",
+      "value": "VRCFury 通常会重命名所有合并参数，避免它们与人物中已有参数或此预制件的其他实例发生冲突。\n\n此列表中的参数会保留原名，使其能够与人物本身或道具的其他实例交互。VRChat 全局参数（例如手势）默认已包含。\n\n若要将所有参数设为全局参数，请输入 *。\n\n也可在前缀末尾添加 *，将指定前缀设为全局，例如 MyGlobalParams/*。\n\n若要让除少数参数外的所有参数均为全局参数，请在不应全局化的参数前添加 !。"
+    },
+    {
+      "key": "(Deprecated) Mark all params as global",
+      "value": "（已弃用）将所有参数标记为全局参数"
+    },
+    {
+      "key": "Use * in the Global Parameters list instead.",
+      "value": "请改为在“全局参数”列表中使用 *。"
+    },
+    {
+      "key": "Material suffix when using Poiyomi's renamed properties",
+      "value": "使用 Poiyomi 重命名属性时添加到材质名称后的后缀"
+    },
+    {
+      "key": "Total capsule height including both rounded ends. Set to 0 for a sphere.",
+      "value": "包含两端圆头在内的胶囊体总高度。设为 0 时使用球体。"
+    },
+    {
+      "key": "Offsets SPS targeting in the node's up direction by the plug radius.",
+      "value": "根据插入端半径，沿节点的上方向偏移 SPS 对准位置。"
+    },
+    {
+      "key": "Caps the radius offset in node-local units, scaling with the avatar. Only supported by updated SPS3 plugs.",
+      "value": "以节点本地单位限制半径偏移，并随人物缩放。仅更新后的 SPS3 插入端支持。"
+    },
     {
       "key": "Radius",
       "value": "半径"
@@ -520,6 +548,14 @@
     {
       "key": "This component forces a VRC head chop on the current object to point to the avatar's head bone. The head chop component MUST contain only one source, and that source will be overwritten with the avatar's head.\n\nThis is basically only useful for GogoLoco.",
       "value": "将当前对象上的 VRC Head Chop 指向角色头骨骼。Head Chop 组件必须只有一个来源，该来源将被替换为角色头部。\n\n此功能主要供 GogoLoco 使用。"
+    },
+    {
+      "key": "This component makes a VRC Constraint on the current object target a bone on the base avatar.\n\nThis is basically only useful for GogoLoco.",
+      "value": "此组件会使当前对象上的 VRC 约束以基础人物的指定骨骼为目标。\n\n此功能基本只适用于 GogoLoco。"
+    },
+    {
+      "key": "This VRCFury component is not placed on an avatar, and thus will not do anything! If you intended to include this in your avatar, make sure you've placed it within your avatar's object, and not just alongside it in the scene.",
+      "value": "此 VRCFury 组件未放置在人物对象内，因此不会产生任何效果！如果你原本想将它包含在人物中，请确认已将它放到人物对象的层级内，而不是仅仅与人物并列放在场景中。"
     },
     {
       "key": "HC Retarget",
@@ -1436,6 +1472,10 @@
     {
       "key": "This list is empty. Click + to add an entry.",
       "value": "列表为空。点击 + 添加条目。"
+    },
+    {
+      "key": "List is empty",
+      "value": "列表为空"
     },
     {
       "key": "Automatic (",

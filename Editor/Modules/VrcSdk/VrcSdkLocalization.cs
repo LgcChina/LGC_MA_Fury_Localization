@@ -1,4 +1,4 @@
-// LGC_VRCMAFury_中文拓展 v2.3.7 — VRChat SDK adapter
+// LGC_VRCMAFury_中文拓展 v2.3.9 — VRChat SDK adapter
 // Independently detect the SDK account panel and VRCHeadChop; missing optional interfaces are skipped.
 using System;
 using System.Collections.Generic;
@@ -14,6 +14,7 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
         private const string HeadChopTypeName = "VRC.SDK3.Avatars.Components.VRCHeadChop";
         private const string HarmonyId = LocalizationTool.PackageName + ".vrcsdk.headchop";
         private const string EnabledKey = LocalizationTool.PackageName + ".vrcsdk.enabled";
+        private const string TitleEnabledKey = LocalizationTool.PackageName + ".vrcsdk.titles.enabled";
         private static readonly Harmony Harmony = new Harmony(HarmonyId);
         private static readonly List<string> notes = new List<string>();
         private static Type headChopType;
@@ -23,6 +24,7 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
         internal static string SdkVersion { get; private set; } = "未知";
         internal static string Status { get; private set; } = "等待接入 VRChat SDK";
         internal static string Details => string.Join("\n", notes);
+        internal static bool TitleTranslationEnabled => SessionState.GetBool(TitleEnabledKey, true);
 
         private static Type FindType(string name)
         {
@@ -143,7 +145,7 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
 
         private static void TitlePostfix(UnityEngine.Object __0, ref string __result)
         {
-            if (IsApplied && HeadChopApplied && IsHeadChop(__0))
+            if (IsApplied && TitleTranslationEnabled && HeadChopApplied && IsHeadChop(__0))
             {
                 var title = TranslationCatalog.Text("VRC Head Chop");
                 __result = __result != null && __result.EndsWith(" (Script)", StringComparison.Ordinal)
@@ -166,6 +168,12 @@ namespace LgcChina.MaFuryLocalization.VrcSdk
         {
             SessionState.SetBool(EnabledKey, !IsApplied);
             Initialize();
+        }
+
+        internal static void ToggleTitleTranslations()
+        {
+            SessionState.SetBool(TitleEnabledKey, !TitleTranslationEnabled);
+            UnityEditorInternal.InternalEditorUtility.RepaintAllViews();
         }
 
         internal static void Reload()

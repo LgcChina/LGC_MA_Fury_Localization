@@ -1,4 +1,4 @@
-// LGC_VRCMAFury_中文拓展 v2.3.7 — SDK upload dialogs and progress display
+// LGC_VRCMAFury_中文拓展 v2.3.9 — SDK upload dialogs and progress display
 // Patch display arguments in an explicit SDK type allowlist, including its generated callbacks.
 using System;
 using System.Collections.Generic;
